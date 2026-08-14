@@ -84,7 +84,7 @@ impl fmt::Display for FontDesc {
 /// Identifier for a Font for use in maps/etc.
 #[derive(Debug, Clone, Copy, Hash, PartialEq, Eq)]
 pub struct FontKey {
-    token: u32,
+    token: u64,
 }
 
 impl FontKey {

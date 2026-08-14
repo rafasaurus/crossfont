@@ -36,8 +36,11 @@ enum FallbackFont {
 
 impl FontKey {
     fn from_pattern_hashes(lhs: PatternHash, rhs: PatternHash) -> Self {
-        // XOR two hashes to get a font ID.
-        Self { token: lhs.0.rotate_left(1) ^ rhs.0 }
+        // Combine both hashes losslessly into a single 64-bit ID. XORing them
+        // together (as was done previously) discards information and lets
+        // unrelated (font, size) requests collide onto the same `FontKey`,
+        // silently reusing a stale cached face for non-scalable (bitmap) fonts.
+        Self { token: (u64::from(lhs.0) << 32) | u64::from(rhs.0) }
     }
 }
 
